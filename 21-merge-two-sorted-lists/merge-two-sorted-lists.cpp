@@ -38,21 +38,10 @@ public:
         }
         // Pick whichever list still has nodes.
         // If both are empty, remaining will be nullptr.
-        ListNode* remaining = (lhs != nullptr) ? lhs : rhs;
-
-        while (remaining != nullptr) {
-            ListNode* newNode = new ListNode{remaining->val, nullptr};
-
-            if (result == nullptr) {
-                result = newNode;
-            } else {
-                tail->next = newNode;
-            }
-
-            tail = newNode;
-            remaining = remaining->next;
-        }
-
+        if (tail != nullptr)
+            tail->next = lhs ? lhs : rhs;
+        else 
+            result = lhs ? lhs : rhs;
         return result;
     }
 };
